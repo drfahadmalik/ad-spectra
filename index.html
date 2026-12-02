@@ -161,6 +161,28 @@ nav .btn{min-height:42px;padding:0 18px;margin-left:8px}
 .list li:hover{transform:translateX(8px);border-color:var(--sky)}
 .list li i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--yel);transform:rotate(45deg);box-shadow:0 0 14px var(--yel)}
 .list b{display:block}.list span{color:var(--mute);font-size:15px}
+/* reels wall */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:22px;margin-top:8px}
+.rc{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;cursor:pointer;background:#000;border:0;padding:0;color:#fff;font:inherit;text-align:left;box-shadow:0 0 0 1.5px var(--line),0 18px 40px rgba(0,0,0,.45);transition:transform .35s,box-shadow .35s}
+.rc:hover{transform:translateY(-6px);box-shadow:0 0 0 2px var(--sky),0 0 40px rgba(11,92,255,.45),0 24px 50px rgba(0,0,0,.5)}
+.rc img,.rc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rc video{opacity:0;transition:opacity .4s}.rc.pv video{opacity:1}
+.rc .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,11,34,.35),transparent 30%,transparent 50%,rgba(3,11,34,.95));display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.rc .ov b{font-family:"Exo 2",Inter,sans-serif;font-size:17px;line-height:1.2}
+.rc .ov small{color:var(--cyan);font-family:"JetBrains Mono",monospace;font-size:12.5px;margin-top:4px}
+.rc .pl{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:grid;place-items:center;background:rgba(255,184,0,.92);box-shadow:0 0 0 8px rgba(255,184,0,.25),0 0 30px rgba(255,184,0,.6);transition:transform .3s,opacity .3s}
+.rc .pl::after{content:"";margin-left:5px;border-left:18px solid #06142f;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.rc:hover .pl{transform:scale(1.12)}.rc.pv .pl{opacity:0}
+.rc .du{position:absolute;top:12px;right:12px;font:500 12px "JetBrains Mono",monospace;padding:4px 9px;border-radius:20px;background:rgba(3,11,34,.75);border:1px solid var(--line)}
+.rc .ic{position:absolute;top:12px;left:12px;font:600 11px Inter,sans-serif;padding:4px 9px;border-radius:20px;background:var(--yel);color:#06142f}
+.rv-modal{position:fixed;inset:0;z-index:72;background:rgba(2,6,20,.95);display:none;align-items:center;justify-content:center;padding:56px 70px}
+.rv-modal.on{display:flex;animation:fade .3s}
+.rv-modal video{max-height:calc(100vh - 140px);max-width:min(92vw,1100px);border-radius:18px;background:#000;box-shadow:0 0 80px rgba(11,92,255,.5)}
+.rv-modal figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rv-modal figcaption{text-align:center}.rv-modal figcaption small{display:block;color:var(--cyan);font:13px "JetBrains Mono",monospace}
+.rv-modal button{position:absolute;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:rgba(6,20,58,.9);color:#fff;font-size:24px;cursor:pointer}
+.rv-modal .x{top:14px;right:14px}.rv-modal .pv2{left:12px;top:50%}.rv-modal .nx2{right:12px;top:50%}
+@media(max-width:600px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rc .ov b{font-size:14px}.rv-modal{padding:60px 10px 80px}.rv-modal .pv2,.rv-modal .nx2{top:auto;bottom:14px}}
 /* launch */
 .launch{border-radius:30px;padding:clamp(36px,6vw,80px);position:relative;overflow:hidden;background:radial-gradient(600px 300px at 85% 20%,rgba(255,184,0,.25),transparent 70%),linear-gradient(120deg,#0b5cff,#0838b0 55%,#041d66);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;box-shadow:0 30px 100px rgba(11,92,255,.4)}
 .launch h2{color:#fff}.launch p{color:#dce7ff;margin:14px 0 0;max-width:52ch;font-size:17px}
@@ -212,7 +234,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="img/mark.jpg" alt="AD Spectra logo">AD <b>SPECTRA</b></a>
-  <ul><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#work">Work</a></li><li><a href="#reel">Reel</a></li><li><a class="btn y" href="#contact">Start a project</a></li></ul>
+  <ul><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#work">Work</a></li><li><a href="#reels">Reels</a></li><li><a class="btn y" href="#contact">Start a project</a></li></ul>
 </div></nav>
 
 <main>
@@ -222,7 +244,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h1 aria-live="polite"><span class="l1" id="h1a">Think Creative.</span><span class="l2" id="h1b">Grow Digital.</span></h1>
     <div class="typed" id="typed" aria-live="off"></div>
     <p class="lede">AD Spectra blends creative design with smart, data-driven marketing — scroll-stopping posts, cinematic reels, Meta ad campaigns and full page management that turn attention into customers.</p>
-    <div class="cta"><a class="btn y" href="#work">Explore our work →</a><a class="btn o" href="#reel">▶ Watch reel</a></div>
+    <div class="cta"><a class="btn y" href="#work">Explore our work →</a><a class="btn o" href="#reels">▶ Watch reels</a></div>
   </div>
   <div class="stage rv" aria-hidden="true">
     <canvas id="orb"></canvas>
@@ -281,6 +303,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </ul>
   </div>
 </div></section>
+
+<section class="band" id="reels" style="padding-top:0"><div class="wrap">
+  <div class="rv"><div class="mono">// reels.playlist</div><h2 style="margin-top:10px">Reels we’ve <em>produced</em></h2>
+  <p class="lede">Short-form videos made for our clients’ Instagram, Facebook and TikTok. Tap any reel to watch it with sound.</p></div>
+  <div class="chips" id="rchips" role="group" aria-label="Filter reels"></div>
+  <div class="rgrid" id="rgrid"></div>
+</div></section>
+<div class="rv-modal" id="rvm" role="dialog" aria-modal="true" aria-label="Reel player">
+  <button class="x" id="rvx" aria-label="Close">×</button>
+  <button class="pv2" id="rvp" aria-label="Previous reel">‹</button>
+  <figure><video id="rvv" controls playsinline></video><figcaption><b id="rvt"></b><small id="rvs"></small></figcaption></figure>
+  <button class="nx2" id="rvn" aria-label="Next reel">›</button>
+</div>
 
 <section class="band" id="contact" style="padding-top:0"><div class="wrap">
   <div class="launch rv">
@@ -421,6 +456,35 @@ grid.addEventListener('keydown',e=>{const t=e.target.closest('.tile');if(t&&(e.k
 $('lbx').onclick=close;$('lbp').onclick=()=>show(cur-1);$('lbn').onclick=()=>show(cur+1);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+
+/* ---------- reels wall ---------- */
+const reels=[
+ ['reel-sardar-shaadi','Sardar Tour & Travels','Royal wedding ride','0:33','Car rental'],
+ ['reel-zauq','Zauq Fragrance','“Bhai, kya perfume lagaya hai?”','1:10','Fragrance'],
+ ['reel-hazir','Hazir Car Share','Need a car without the hassle?','0:27','Car rental'],
+ ['reel-pothohar','Documentary','Pothohar — history, culture, heritage','0:58','Storytelling'],
+ ['reel-sardar-rent','Sardar Tour & Travels','Rent a car with Sardar','0:33','Car rental'],
+ ['reel-mignon','Mignon Home Renovations','Trust in every detail','0:19','Renovation'],
+ ['reel-heritage','Cinematic','Old city heritage — cinematic film','0:20','Cinematic'],
+ ['reel','AD Spectra','AD Spectra agency reel','0:10','Agency']];
+let rf='All',rs=reels,rcur=0;
+const rch=$('rchips'),rg=$('rgrid');
+rch.innerHTML=['All',...new Set(reels.map(r=>r[1]))].map(n=>`<button class="chip" data-k="${n}" aria-pressed="${n==='All'}">${n}</button>`).join('');
+const rrender=()=>{rs=rf==='All'?reels:reels.filter(r=>r[1]===rf);
+ rg.innerHTML=rs.map((r,i)=>`<button class="rc" data-i="${i}" aria-label="Play ${r[2]} — ${r[1]}"><img loading="lazy" src="img/${r[0]==='reel'?'reel-ad':r[0]}.jpg" alt=""><video muted loop playsinline preload="none" data-src="img/${r[0]}.mp4"></video><span class="ic">${r[4]}</span><span class="du">${r[3]}</span><span class="pl"></span><span class="ov"><b>${r[2]}</b><small>${r[1]}</small></span></button>`).join('')};
+rrender();
+rch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;rf=b.dataset.k;rch.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));rrender()});
+if(FINE&&!RM){rg.addEventListener('mouseover',e=>{const c=e.target.closest('.rc');if(!c||c.classList.contains('pv'))return;const v=c.querySelector('video');if(!v.src)v.src=v.dataset.src;const p=v.play();p&&p.then(()=>c.classList.add('pv')).catch(()=>{})});
+ rg.addEventListener('mouseout',e=>{const c=e.target.closest('.rc');if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector('video');v.pause();c.classList.remove('pv')})}
+const rvm=$('rvm'),rvv=$('rvv');
+const rshow=i=>{rcur=(i+rs.length)%rs.length;const r=rs[rcur];rvv.src=`img/${r[0]}.mp4`;rvv.muted=false;const p=rvv.play();p&&p.catch(()=>{});$('rvt').textContent=r[2];$('rvs').textContent=r[1]+' · '+(rcur+1)+' / '+rs.length};
+const ropen=i=>{rg.querySelectorAll('video').forEach(v=>v.pause());rshow(i);rvm.classList.add('on');$('rvx').focus()};
+const rclose=()=>{rvv.pause();rvv.removeAttribute('src');rvv.load();rvm.classList.remove('on')};
+rg.addEventListener('click',e=>{const c=e.target.closest('.rc');if(c)ropen(+c.dataset.i)});
+$('rvx').onclick=rclose;$('rvp').onclick=()=>rshow(rcur-1);$('rvn').onclick=()=>rshow(rcur+1);
+rvm.addEventListener('click',e=>{if(e.target===rvm)rclose()});
+addEventListener('keydown',e=>{if(!rvm.classList.contains('on'))return;if(e.key==='Escape')rclose();if(e.key==='ArrowLeft')rshow(rcur-1);if(e.key==='ArrowRight')rshow(rcur+1)});
 
 /* ---------- text effects ---------- */
 const GL='!<>-_\\/[]{}—=+*^?#01';
